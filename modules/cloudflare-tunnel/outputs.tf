@@ -13,11 +13,6 @@ output "tunnel_cname" {
   value       = cloudflare_zero_trust_tunnel_cloudflared.this.cname
 }
 
-output "dns_record_name" {
-  description = "DNS record name managed for this tunnel."
-  value       = cloudflare_record.this.name
-}
-
 output "public_hostname" {
   description = "Tunnel ingress public hostname."
   value       = local.tunnel_public_hostname
@@ -52,11 +47,6 @@ output "gcp_secret_created" {
 output "vault_sync_event_enabled" {
   description = "Whether this module instance is configured to emit synthetic vault-sync events."
   value       = var.create_gcp_secret && (var.emit_tunnel_secret_sync_events || trimspace(var.vault_sync_event_url) != "")
-}
-
-output "vault_sync_event_fallback_sync_all" {
-  description = "Whether this module instance will fall back to /sync-all on event post failure."
-  value       = var.vault_sync_event_fallback_sync_all
 }
 
 output "vault_sync_event_url" {

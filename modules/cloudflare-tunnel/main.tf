@@ -20,7 +20,6 @@ locals {
   vault_sync_event_token_secret_name = trimspace(var.vault_sync_event_token_secret_name)
   vault_sync_invoker_service_account = trimspace(var.vault_sync_invoker_service_account)
   vault_sync_event_url    = trimspace(var.vault_sync_event_url)
-  vault_sync_event_fallback_sync_all = var.vault_sync_event_fallback_sync_all
   vault_sync_event_url_env  = local.vault_sync_event_url != "" ? { VAULT_SYNC_EVENT_URL = local.vault_sync_event_url } : {}
   vault_sync_event_token_env = var.vault_sync_event_token != "" ? { VAULT_SYNC_EVENT_TOKEN = var.vault_sync_event_token } : {}
   vault_sync_service_name_env = local.vault_sync_service_name != "" ? { VAULT_SYNC_SERVICE_NAME = local.vault_sync_service_name } : {}

@@ -8,17 +8,9 @@ terraform {
       source  = "hashicorp/google"
       version = "~> 6.0"
     }
-    google-beta = {
-      source  = "hashicorp/google-beta"
-      version = "~> 6.0"
-    }
     cloudflare = {
       source  = "cloudflare/cloudflare"
       version = "~> 4.0"
-    }
-    http = {
-      source  = "hashicorp/http"
-      version = "~> 3.4"
     }
     random = {
       source  = "hashicorp/random"
