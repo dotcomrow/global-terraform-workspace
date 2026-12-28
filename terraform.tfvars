@@ -25,6 +25,16 @@ cloudflare_tunnels = {
     create_gcp_secret = true
     gcp_secret_id     = "cloudflare-tunnel-keycloak-token"
     proxied           = true
+    additional_ingress = {
+      login-origin = {
+        service = "http://keycloak-auth-gateway.keycloak.svc.cluster.local:8080"
+        path    = "^/v1/auth/token-exchange$"
+      }
+      login-internal-origin = {
+        service = "http://keycloak-auth-gateway-internal.keycloak.svc.cluster.local:8080"
+        path    = "^/v1/auth/token-exchange$"
+      }
+    }
   }
 
   openobserve = {

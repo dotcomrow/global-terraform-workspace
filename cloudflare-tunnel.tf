@@ -21,6 +21,9 @@ module "cloudflare_tunnel" {
   public_hostname = each.value.public_hostname
   domain          = local.derived_tunnel_domain
   service         = each.value.service
+
+  additional_ingress = each.value.additional_ingress
+
   secret          = each.value.secret
   create_gcp_secret = each.value.create_gcp_secret
   gcp_secret_id     = each.value.gcp_secret_id
