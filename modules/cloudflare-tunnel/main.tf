@@ -60,6 +60,17 @@ resource "cloudflare_record" "this" {
   ttl     = 1
 }
 
+resource "cloudflare_record" "additional_ingress" {
+  for_each = var.additional_ingress
+
+  zone_id = var.cloudflare_zone_id
+  name    = each.key
+  type    = "CNAME"
+  content = cloudflare_zero_trust_tunnel_cloudflared.this.cname
+  proxied = true
+  ttl     = 1
+}
+
 resource "cloudflare_zero_trust_tunnel_cloudflared_config" "this" {
   account_id = var.cloudflare_account_id
   tunnel_id  = cloudflare_zero_trust_tunnel_cloudflared.this.id
@@ -77,12 +88,21 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "this" {
       service  = local.tunnel_service
     }
 
+    dynamic "ingress_rule" {
+      for_each = var.additional_ingress
+      content {
+        hostname = "${ingress_rule.key}.${local.tunnel_domain}"
+        path     = ingress_rule.value.path
+        service  = ingress_rule.value.service
+      }
+    }
+
     ingress_rule {
       service = "http_status:404"
     }
   }
 
-  depends_on = [cloudflare_record.this]
+  depends_on = [cloudflare_record.this, cloudflare_record.additional_ingress]
 }
 
 resource "google_secret_manager_secret" "tunnel_token" {

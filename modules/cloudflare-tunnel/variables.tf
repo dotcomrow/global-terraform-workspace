@@ -55,6 +55,25 @@ variable "service" {
   }
 }
 
+variable "additional_ingress" {
+  description = "Extra proxied DNS labels on the same tunnel, each serving only its configured path."
+  type = map(object({
+    service = string
+    path    = string
+  }))
+  default = {}
+
+  validation {
+    condition = alltrue([
+      for label, ingress in var.additional_ingress :
+      can(regex("^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$", label)) &&
+      can(regex("^https?://", ingress.service)) && startswith(ingress.path, "^/") &&
+      endswith(ingress.path, "$") && can(regexall(ingress.path, ""))
+    ])
+    error_message = "Each extra ingress requires a DNS label, an HTTP(S) origin, and a valid anchored path expression."
+  }
+}
+
 variable "secret" {
   description = "Optional tunnel secret (base64). If omitted, generated automatically."
   type        = string

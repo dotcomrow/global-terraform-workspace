@@ -125,6 +125,10 @@ variable "cloudflare_tunnels" {
     create_gcp_secret = optional(bool, true)
     gcp_secret_id     = optional(string, "")
     proxied           = optional(bool, true)
+    additional_ingress = optional(map(object({
+      service = string
+      path    = string
+    })), {})
   }))
   default = {}
 
