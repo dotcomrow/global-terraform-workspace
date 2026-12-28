@@ -163,3 +163,9 @@ When enabled, the tunnel module posts a single JSON event per created secret ver
 No CloudEvent headers are required for this path; this maps to the service’s manual direct JSON normalization path.
 
 Keep this disabled unless your endpoint is intentionally accepting synthetic events, since it runs a `local-exec` in Terraform during apply.
+
+## License
+
+Original work in this repository is licensed under the
+[GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`).
+Third-party materials and files with separate license notices retain their own terms.
